@@ -3,6 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta property="og:title" content="Road Defect Reporting & Routing Platform">
+  <meta property="og:description" content="Report road defects and routing on Kenya's rural roads. GPS routed, photo evidence, follow-up updates.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://road-defect-reporting-routing-platform.onrender.com">
+  <meta property="og:image" content="https://road-defect-reporting-routing-platform.onrender.com/assets/road-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Road Defect Reporting & Routing Platform">
+  <meta name="twitter:description" content="Report road defects and routing on Kenya's rural roads. GPS routed, photo evidence, follow-up updates.">
+  <meta name="twitter:image" content="https://road-defect-reporting-routing-platform.onrender.com/assets/road-cover.jpg">
   <title>Road Defect Reporting &amp; Routing Platform</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,5 +50,5 @@
       <div id="enrollmentTab" class="dash-tab"><section class="panel full-panel"><div class="panel-heading"><div><h2>Staff enrollment</h2><p>Create an authorised KeRRA staff account.</p></div></div><form id="enrollmentForm"><p><label>Full name<input id="enrolName" maxlength="80" required></label></p><p><label>Official email<input id="enrolEmail" type="email" required></label></p><p><label>KeRRA office<select id="enrolOffice" required><option value="">Select office</option><option>KeRRA Head Office</option><option>Central Regional Office</option><option>Nairobi Regional Office</option><option>Kiambu Regional Office</option><option>Nyandarua Regional Office</option><option>Murang’a Regional Office</option><option>Other KeRRA Regional Office</option></select></label></p><p><label>Role<select id="enrolRole"><option value="officer">Officer</option><option value="coordinator">Coordinator</option><option value="admin">Administrator</option></select></label></p><p><label>Temporary password<input id="enrolPassword" type="password" minlength="12" maxlength="128" required><small>At least 12 characters.</small></label></p><button class="submit-button" type="submit">Create staff account <span>→</span></button><p id="enrolResult"></p></form></section></div>
       <div id="managementTab" class="dash-tab"><section class="panel full-panel"><div class="panel-heading"><div><h2>Staff management</h2><p>Deactivate accounts safely or update staff roles, offices, and passwords.</p></div></div><div id="staffList"></div></section></div>
     </div></section>
-  </main><div id="timelineModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="timelineTitle"><div class="modal-card"><button id="closeTimeline" class="modal-close" aria-label="Close timeline">×</button><p class="eyebrow">REPORT HISTORY</p><h2 id="timelineTitle">Report timeline</h2><p id="timelineMeta" class="timeline-meta"></p><div id="timelineList" class="timeline-list"></div></div></div><div id="photoModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="photoTitle"><div class="modal-card"><button id="closePhoto" class="modal-close" aria-label="Close photo">×</button><p class="eyebrow">REPORT EVIDENCE</p><h2 id="photoTitle">Photo evidence</h2><img id="evidenceImage" alt="Road defect evidence" style="width:100%;max-height:65vh;object-fit:contain;margin-top:16px;border-radius:8px"></div></div><div id="toast" role="status"></div><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-p4NxAoJBhIINfQJtU6FQqEsCjMNFNQPCOIMUQ1/zmw=" crossorigin=""></script><script src="app.js"></script>
-</body><script src="app.js"></script></html>
+  </main><div id="timelineModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="timelineTitle"><div class="modal-card"><button id="closeTimeline" class="modal-close" aria-label="Close timeline">×</button><p class="eyebrow">REPORT HISTORY</p><h2 id="timelineTitle">Report timeline</h2><p id="timelineMeta" class="timeline-meta"></p><div id="timelineList" class="timeline-list"></div></div></div><div id="photoModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="photoTitle"><div class="modal-card"><button id="closePhoto" class="modal-close" aria-label="Close photo">×</button><p class="eyebrow">REPORT EVIDENCE</p><h2 id="photoTitle">Photo evidence</h2><img id="evidenceImage" alt="Road defect evidence" style="width:100%;max-height:65vh;object-fit:contain;margin-top:16px;border-radius:8px"></div></div><div id="toast" role="status"></div><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-p4NxAoJBhIINfQJtU6FQqEsCjMNFNQPCOIMUQ1/zmw=" crossorigin=""></script>  <script src="app.js"></script>
+</body></html>

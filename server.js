@@ -7,6 +7,7 @@ const path = require('path');
 const { connectDb } = require('./src/db');
 const { loadBoundaries } = require('./src/utils/routing');
 const { errorHandler, notFound } = require('./src/middleware/errors');
+const inngestHandler = require('./src/inngest/handler');
 const authRoutes = require('./src/routes/auth');
 const reportRoutes = require('./src/routes/reports');
 const staffRoutes = require('./src/routes/staff');
@@ -25,6 +26,7 @@ app.use('/api/auth', authLimiter, authRoutes);
 app.use('/api/reports', publicLimiter, reportRoutes);
 app.use('/api/staff', staffRoutes);
 app.use('/api/management', managementRoutes);
+app.use('/api/inngest', inngestHandler);
 // Explicitly serve only browser assets; never expose source files, .env, logs or backups.
 app.get(['/', '/index.html'], (_req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 app.get(['/login', '/login.html'], (_req, res) => res.sendFile(path.join(__dirname, 'public', 'login.html')));
