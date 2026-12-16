@@ -34,7 +34,13 @@
         <input id="trackingId" placeholder="e.g. KRR-2026-1042" data-i18n-placeholder="track.placeholder" autocomplete="off" required>
         <button data-i18n="track.check">Check status</button>
       </form>
-      <div id="trackResult" class="track-result"></div>
+      <div id="trackResult" class="track-result">
+        <div class="skeleton card"></div>
+        <div class="skeleton title"></div>
+        <div class="skeleton line"></div>
+        <div class="skeleton line" style="width:50%"></div>
+        <div class="skeleton line" style="width:80%"></div>
+      </div>
     </section>
   </main>
   <script src="/i18n.js"></script>

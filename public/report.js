@@ -5,6 +5,8 @@ const kenyaCenter = [0.4, 37.9];
 let locationMap = null;
 let locationMarker = null;
 
+async function compressImage(file,maxWidth=1200,quality=0.85){return new Promise(resolve=>{const img=new Image();const url=URL.createObjectURL(file);img.onload=()=>{const canvas=document.createElement('canvas');let {width,height}=img;if(width>maxWidth){height*=maxWidth/width;width=maxWidth;}canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,width,height);canvas.toBlob(blob=>{URL.revokeObjectURL(url);resolve(new File([blob],file.name,{type:file.mimetype||'image/jpeg',lastModified:Date.now()}))},file.mimetype||'image/jpeg',quality);};img.src=url;});}
+
 function showToast(message) {
   const toast = $('#toast');
   toast.textContent = message;
@@ -118,6 +120,15 @@ $('#reportForm').addEventListener('submit', async event => {
   submitButton.disabled = true;
   submitButton.textContent = 'Sending report…';
   try {
+    let photoFile = $('#photo').files[0];
+    if (photoFile) photoFile = await compressImage(photoFile);
+    const form = new FormData();
+    ['category', 'severity', 'description', 'roadName', 'landmark', 'contactEmail', 'contactPhone']
+      .forEach(id => form.append(id, $(`#${id}`).value));
+    form.append('contactConsent', $('#contactConsent').checked);
+    form.append('latitude', position.latitude);
+    form.append('longitude', position.longitude);
+    if (photoFile) form.append('photo', photoFile);
     const response = await fetch('/api/reports', { method: 'POST', body: form });
     const data = await response.json().catch(() => ({ message: 'Unexpected server response.' }));
     if (!response.ok) throw new Error(data.message || 'Unable to send report.');
