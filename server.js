@@ -51,6 +51,8 @@ app.get('/app.js', (_req, res) => res.sendFile(path.join(__dirname, 'app.js')));
 app.get('/styles.css', (_req, res) => res.sendFile(path.join(__dirname, 'styles.css')));
 app.get('/cover.css', (_req, res) => res.sendFile(path.join(__dirname, 'cover.css')));
 app.get('/assets/road-cover.jpg', (_req, res) => res.sendFile(path.join(__dirname, 'assets', 'road-cover.jpg')));
+app.get('/sitemap.xml', (_req, res) => res.type('application/xml').sendFile(path.join(__dirname, 'sitemap.xml')));
+app.get('/robots.txt', (_req, res) => res.type('text/plain').sendFile(path.join(__dirname, 'robots.txt')));
 app.use(notFound); app.use(errorHandler);
 
 async function startServer() {

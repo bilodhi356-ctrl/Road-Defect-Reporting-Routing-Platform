@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Allow: /track
+Allow: /login
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /overview
+Disallow: /staff
+Disallow: /contractor
+Disallow: /map
+Sitemap: https://road-defect-reporting-routing-platform.onrender.com/sitemap.xml
